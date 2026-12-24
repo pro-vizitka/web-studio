@@ -167,3 +167,99 @@
     <section>
       <div class="container">
         <h2>Реализованный кейс</h2>
+        <p class="sub">Пример упаковки эксперта и спортивного направления.</p>
+        <div class="card featured">
+          <h3>Сайт для тренера по бразильскому джиу-джитсу (Никита Чаплыгин)</h3>
+          <p style="margin-top:10px;">Разработан контрастный адаптивный сайт в тёмной палитре на чистом коде HTML5 + CSS3 + JS. Ученики и родители за 10 секунд находят расписание и записываются в один клик, а владелец платит 0 ₽ в месяц за обслуживание.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacts">
+      <div class="container contact-wrap">
+        <div>
+          <h2>Обсудим ваш проект</h2>
+          <p class="sub">Напишите мне в WhatsApp или MAX, либо заполните форму справа — я изучу вашу нишу и сориентирую по стоимости.</p>
+
+          <a href="https://wa.me" target="_blank" class="msg-btn">
+            Написать в WhatsApp →
+            <small>Быстрый ответ • +7 (918) 747-08-02</small>
+          </a>
+
+          <button type="button" class="msg-btn" onclick="copyNumber('maxHint')">
+            Связаться в мессенджере MAX →
+            <small id="maxHint">Нажмите, чтобы скопировать номер +7 (918) 747-08-02</small>
+          </button>
+
+          <button type="button" class="msg-btn" style="border-style:dashed; border-color:#d4af37;" onclick="copyNumber('phoneHint')">
+            Скопировать телефон в 1 клик
+            <small id="phoneHint">+7 (918) 747-08-02</small>
+          </button>
+        </div>
+
+        <form class="form-box" onsubmit="sendToWhatsApp(event)">
+          <h3 style="margin-bottom:18px;">Оставить заявку на расчёт</h3>
+          <div class="field">
+            <label>Ваше имя</label>
+            <input type="text" id="cName" placeholder="Например, Александр" required>
+          </div>
+          <div class="field">
+            <label>Ваш телефон (WhatsApp / MAX)</label>
+            <input type="text" id="cPhone" placeholder="+7 (999) 000-00-00" required>
+          </div>
+          <div class="field">
+            <label>Интересующий формат</label>
+            <select id="cTariff">
+              <option value="Продающий лендинг (от 25 000 ₽)">Продающий лендинг (от 25 000 ₽)</option>
+              <option value="Многостраничный сайт (от 40 000 ₽)">Многостраничный сайт (от 40 000 ₽)</option>
+              <option value="Сайт-визитка (от 15 000 ₽)">Сайт-визитка (от 15 000 ₽)</option>
+              <option value="Комплекс: Сайт + Яндекс Карты / 2ГИС">Комплекс: Сайт + Яндекс Карты / 2ГИС</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Ниша бизнеса или ссылка на карты / соцсети</label>
+            <input type="text" id="cNiche" placeholder="Автосервис, клиника, ремонт квартир...">
+          </div>
+          <button type="submit" class="btn btn-gold" style="width:100%;">Отправить заявку в WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© 2026 PRO-VIZITKA STUDIO • Разработка сайтов под ключ без ежемесячных платежей</div>
+  </footer>
+
+  <script>
+    const MY_PHONE = '+7 (918) 747-08-02';
+    const MY_PHONE_RAW = '79187470802';
+
+    function setTariff(val) {
+      document.getElementById('cTariff').value = val;
+    }
+
+    function copyNumber(elId) {
+      navigator.clipboard.writeText(MY_PHONE).then(() => {
+        const el = document.getElementById(elId);
+        const prev = el.textContent;
+        el.style.color = '#4ade80';
+        el.textContent = 'Номер +7 (918) 747-08-02 скопирован!';
+        setTimeout(() => {
+          el.style.color = '';
+          el.textContent = prev;
+        }, 2500);
+      });
+    }
+
+    function sendToWhatsApp(e) {
+      e.preventDefault();
+      const name = document.getElementById('cName').value.trim();
+      const phone = document.getElementById('cPhone').value.trim();
+      const tariff = document.getElementById('cTariff').value;
+      const niche = document.getElementById('cNiche').value.trim() || 'Не указана';
+      const msg = `Здравствуйте! Хочу обсудить создание сайта.\n\nИмя: ${name}\nТелефон: ${phone}\nФормат: ${tariff}\nНиша: ${niche}`;
+      window.open(`https://wa.me{MY_PHONE_RAW}?text=${encodeURIComponent(msg)}`, '_blank');
+    }
+  </script>
+</body>
+</html>
