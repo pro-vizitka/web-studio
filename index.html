@@ -66,7 +66,7 @@ footer{border-top:1px solid rgba(255,255,255,.08);padding:28px 0;text-align:cent
 <p class="lead">Создаю быстрые одностраничные и многостраничные сайты на чистом коде. Никаких тарифов конструкторов и платных серверов: платите один раз и получаете клиентов в WhatsApp и MAX.</p>
 <div class="actions">
 <a href="#contacts" class="btn btn-gold">Рассчитать стоимость</a>
-<a href="https://wa.me" target="_blank" class="btn btn-outline">Написать в WhatsApp</a>
+<a href="https://wa.me/79187470802" target="_blank" class="btn btn-outline">Написать в WhatsApp</a>
 </div>
 <div class="metrics">
 <div><strong>0 ₽ / мес</strong><span>обслуживание и хостинг</span></div>
@@ -185,7 +185,7 @@ const MY_PHONE='+7 (918) 747-08-02';
 const MY_PHONE_RAW='79187470802';
 function setTariff(val){document.getElementById('cTariff').value=val}
 function copyNumber(elId){navigator.clipboard.writeText(MY_PHONE).then(()=>{const el=document.getElementById(elId);const prev=el.textContent;el.style.color='#4ade80';el.textContent='Номер +7 (918) 747-08-02 скопирован!';setTimeout(()=>{el.style.color='';el.textContent=prev},2500)})}
-function sendToWhatsApp(e){e.preventDefault();const name=document.getElementById('cName').value.trim();const phone=document.getElementById('cPhone').value.trim();const tariff=document.getElementById('cTariff').value;const niche=document.getElementById('cNiche').value.trim()||'Не указана';const msg=`Здравствуйте! Хочу обсудить создание сайта.\n\nИмя: ${name}\nТелефон: ${phone}\nФормат: ${tariff}\nНиша: ${niche}`;window.open(`https://wa.me{MY_PHONE_RAW}?text=${encodeURIComponent(msg)}`,'_blank')}
+function sendToWhatsApp(e){e.preventDefault();const name=document.getElementById('cName').value.trim();const phone=document.getElementById('cPhone').value.trim();const tariff=document.getElementById('cTariff').value;const niche=document.getElementById('cNiche').value.trim()||'Не указана';const msg=`Здравствуйте! Хочу обсудить создание сайта.\n\nИмя: ${name}\nТелефон: ${phone}\nФормат: ${tariff}\nНиша: ${niche}`;window.open(`https://wa.me/79187470802?text=${encodeURIComponent(msg)}`,'_blank')}
 </script>
 </body>
 </html>
